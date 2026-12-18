@@ -1,0 +1,644 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phone Usage Dashboard (Pastel Bento) — Pulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lavender-tint': '#ECE9FE',
+        'peach-tint': '#FFEAE6',
+        'mint-tint': '#E4F5EA',
+        'butter-tint': '#FFF3DC',
+        'sky-tint': '#E6F2FF',
+        'light-primary': '#554AD6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7268EC',
+        'light-on-primary-container': '#0E0E0E',
+        'light-secondary': '#B83253',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EA6A7D',
+        'light-on-secondary-container': '#2C2C2C',
+        'light-tertiary': '#1B6B40',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4BA872',
+        'light-on-tertiary-container': '#2F2F2F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F4F5F8',
+        'light-on-background': '#16161D',
+        'light-surface': '#F4F5F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF1F6',
+        'light-surface-container': '#E8EBF2',
+        'light-surface-container-high': '#E0E4EC',
+        'light-on-surface': '#16161D',
+        'light-on-surface-variant': '#525563',
+        'light-outline': '#6E7381',
+        'light-outline-variant': '#D5D9E4',
+        'light-amber': '#8A5300',
+        'light-on-amber': '#FFFFFF',
+        'light-coral': '#C43B5C',
+        'light-on-coral': '#FFFFFF',
+        'light-cyan': '#006674',
+        'light-on-cyan': '#FFFFFF',
+        'dark-primary': '#C4BFFF',
+        'dark-on-primary': '#23198C',
+        'dark-surface': '#12131A',
+        'dark-on-surface': '#E6E7EF',
+        'dark-on-surface-variant': '#B8BCCB',
+        'dark-outline': '#8C91A1',
+        'dark-outline-variant': '#343746',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '18px',
+        'lg': '22px',
+        'xl': '26px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Spline Sans"', 'sans-serif'],
+        'label': ['"Spline Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .bento-shadow { box-shadow: 0 12px 30px -8px rgba(22, 22, 29, 0.08), 0 2px 8px -2px rgba(22, 22, 29, 0.04); }
+    .mesh-lavender { background: radial-gradient(circle at 85% 15%, rgba(114, 104, 236, 0.22), transparent 55%), #ECE9FE; }
+    .mesh-peach { background: radial-gradient(circle at 80% 20%, rgba(234, 106, 125, 0.20), transparent 60%), #FFEAE6; }
+    .mesh-mint { background: radial-gradient(circle at 80% 20%, rgba(75, 168, 114, 0.20), transparent 60%), #E4F5EA; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col pb-24 relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Top Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 px-page-margin pt-gutter-md pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-light-surface-container-lowest bento-shadow flex items-center justify-center" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="#554AD6" stroke-width="2" stroke-dasharray="3 3"></circle>
+            <circle cx="12" cy="12" r="4" fill="#EA6A7D"></circle>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Pulse</span>
+          <span id="header-range-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dec 11 – Dec 17</span>
+        </div>
+      </div>
+      <button id="open-calendar-btn" type="button" aria-label="Pick custom date range" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest bento-shadow text-light-primary transition-transform duration-state-change ease-state-change hover:scale-105">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+      </button>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-sm flex flex-col gap-gutter-md">
+
+      <!-- Date Range Filter Bar -->
+      <section aria-label="Date range filter">
+        <div class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs" role="group" aria-label="Time window">
+          <button type="button" data-range="1d" aria-pressed="false" class="range-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest bento-shadow text-light-on-surface-variant font-label text-label-md">
+            <span data-design-text-token="label-md">1D</span>
+          </button>
+          <button type="button" data-range="2d" aria-pressed="false" class="range-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest bento-shadow text-light-on-surface-variant font-label text-label-md">
+            <span data-design-text-token="label-md">2D</span>
+          </button>
+          <button type="button" data-range="3d" aria-pressed="false" class="range-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest bento-shadow text-light-on-surface-variant font-label text-label-md">
+            <span data-design-text-token="label-md">3D</span>
+          </button>
+          <button type="button" data-range="5d" aria-pressed="false" class="range-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest bento-shadow text-light-on-surface-variant font-label text-label-md">
+            <span data-design-text-token="label-md">5D</span>
+          </button>
+          <button type="button" data-range="1w" aria-pressed="true" class="range-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary bento-shadow font-label text-label-md">
+            <span data-design-text-token="label-md">1W</span>
+          </button>
+          <button type="button" data-range="custom" aria-pressed="false" class="range-chip shrink-0 inline-flex items-center justify-center gap-gutter-xs min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest bento-shadow text-light-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">date_range</span>
+            <span data-design-text-token="label-md">Custom</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- HERO TOTAL CARD (Pastel Lavender Mesh + Segmented Pill-Bar Chart) -->
+      <section aria-label="Screen time overview">
+        <article class="mesh-lavender rounded-xl p-gutter-md bento-shadow flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="summary-eyebrow" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Weekly Screen Time</span>
+              <div class="flex items-baseline gap-gutter-sm">
+                <h1 id="total-time-value" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums">29h 42m</h1>
+                <span id="avg-time-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">4h 15m/day</span>
+              </div>
+            </div>
+            <span id="delta-badge" data-design-text-token="label-md" class="font-label text-label-md bg-light-surface-container-lowest text-light-tertiary px-gutter-sm py-gutter-xs rounded-full tabular-nums shrink-0 bento-shadow">-12% wk</span>
+          </div>
+
+          <!-- Segmented Pill-Bar Chart inside Crisp White Inner Tile -->
+          <div class="bg-light-surface-container-lowest rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span id="chart-mode-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Daily rhythm</span>
+              <span id="chart-selected-bar" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">Thu • 5h 08m</span>
+            </div>
+
+            <div id="usage-chart" class="grid grid-cols-7 gap-gutter-sm items-end h-36 pt-gutter-xs">
+              <!-- Segmented pill stacks populated by script -->
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- DYNAMIC 2-COLUMN BENTO STATS (Asymmetric Pastel Tiles) -->
+      <section aria-label="Key behavioral metrics" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Daily pulse</h2>
+          <a href="../behavioral-insights-pastel/BehavioralInsightsPastel.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline">
+            <span data-design-text-token="label-md">Full insights</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+          <!-- Tall Left Pastel Peach Card -->
+          <div class="mesh-peach rounded-xl p-gutter-md bento-shadow flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Pickups</span>
+              <span class="w-8 h-8 rounded-full bg-light-surface-container-lowest text-light-secondary flex items-center justify-center bento-shadow">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">touch_app</span>
+              </span>
+            </div>
+
+            <!-- Mini Dot Matrix -->
+            <div class="grid grid-cols-6 gap-1.5 py-gutter-xs" aria-hidden="true">
+              <span class="w-2 h-2 rounded-full bg-light-secondary"></span>
+              <span class="w-2 h-2 rounded-full bg-light-secondary"></span>
+              <span class="w-2 h-2 rounded-full bg-light-secondary-container"></span>
+              <span class="w-2 h-2 rounded-full bg-light-secondary"></span>
+              <span class="w-2 h-2 rounded-full bg-light-secondary-container"></span>
+              <span class="w-2 h-2 rounded-full bg-light-surface-container-lowest"></span>
+              <span class="w-2 h-2 rounded-full bg-light-secondary-container"></span>
+              <span class="w-2 h-2 rounded-full bg-light-secondary"></span>
+              <span class="w-2 h-2 rounded-full bg-light-secondary"></span>
+              <span class="w-2 h-2 rounded-full bg-light-surface-container-lowest"></span>
+              <span class="w-2 h-2 rounded-full bg-light-secondary"></span>
+              <span class="w-2 h-2 rounded-full bg-light-secondary-container"></span>
+            </div>
+
+            <div class="flex flex-col">
+              <p id="kpi-pickups" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">64 / day</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Every 14m awake</span>
+            </div>
+          </div>
+
+          <!-- Right Stacked Pair (Mint + Butter) -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="mesh-mint rounded-xl p-gutter-md bento-shadow flex-1 flex flex-col justify-between gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Focus streak</span>
+                <span class="w-7 h-7 rounded-full bg-light-surface-container-lowest text-light-tertiary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bolt</span>
+                </span>
+              </div>
+              <p id="kpi-focus" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">2h 40m</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Screen-free block</span>
+            </div>
+
+            <div class="bg-butter-tint rounded-xl p-gutter-md bento-shadow flex-1 flex flex-col justify-between gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Longest</span>
+                <span class="w-7 h-7 rounded-full bg-light-surface-container-lowest text-light-amber flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">timer</span>
+                </span>
+              </div>
+              <p id="kpi-longest" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">46m</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">YouTube • 10:15 PM</span>
+            </div>
+          </div>
+
+          <!-- Full-Width Bottom Pastel Sky Tile -->
+          <div class="col-span-2 bg-sky-tint rounded-xl p-gutter-md bento-shadow flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-cyan flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bedtime</span>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Night wind-down</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Screen time after 10:00 PM</span>
+              </div>
+            </div>
+            <span id="kpi-night" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">18%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Apps Used Bento Card -->
+      <section aria-label="App usage list" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Apps used</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tap for breakdown</span>
+        </div>
+
+        <div class="bg-light-surface-container-lowest rounded-xl p-gutter-sm bento-shadow">
+          <nav aria-label="App usage breakdown">
+            <ul class="flex flex-col gap-gutter-xs">
+              <li>
+                <a href="../app-detail-pastel/AppDetailPastel.html" class="flex items-center justify-between gap-gutter-md p-gutter-sm rounded-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+                  <div class="flex items-center gap-gutter-sm min-w-0 flex-1">
+                    <span class="w-10 h-10 shrink-0 rounded-full bg-mint-tint text-light-tertiary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+                    </span>
+                    <div class="flex flex-col min-w-0 flex-1 gap-1">
+                      <div class="flex items-center justify-between gap-gutter-sm">
+                        <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">WhatsApp</span>
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">8h 24m</span>
+                      </div>
+                      <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                        <div class="h-full rounded-full bg-light-tertiary-container" style="width: 82%;"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+                </a>
+              </li>
+
+              <li>
+                <a href="../app-detail-pastel/AppDetailPastel.html?app=instagram" class="flex items-center justify-between gap-gutter-md p-gutter-sm rounded-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+                  <div class="flex items-center gap-gutter-sm min-w-0 flex-1">
+                    <span class="w-10 h-10 shrink-0 rounded-full bg-peach-tint text-light-secondary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+                    </span>
+                    <div class="flex flex-col min-w-0 flex-1 gap-1">
+                      <div class="flex items-center justify-between gap-gutter-sm">
+                        <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Instagram</span>
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">6h 50m</span>
+                      </div>
+                      <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                        <div class="h-full rounded-full bg-light-secondary-container" style="width: 68%;"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+                </a>
+              </li>
+
+              <li>
+                <a href="../app-detail-pastel/AppDetailPastel.html?app=youtube" class="flex items-center justify-between gap-gutter-md p-gutter-sm rounded-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+                  <div class="flex items-center gap-gutter-sm min-w-0 flex-1">
+                    <span class="w-10 h-10 shrink-0 rounded-full bg-butter-tint text-light-amber flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
+                    </span>
+                    <div class="flex flex-col min-w-0 flex-1 gap-1">
+                      <div class="flex items-center justify-between gap-gutter-sm">
+                        <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">YouTube</span>
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">5h 48m</span>
+                      </div>
+                      <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                        <div class="h-full rounded-full bg-light-amber" style="width: 58%;"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+                </a>
+              </li>
+
+              <li>
+                <a href="../app-detail-pastel/AppDetailPastel.html?app=chrome" class="flex items-center justify-between gap-gutter-md p-gutter-sm rounded-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+                  <div class="flex items-center gap-gutter-sm min-w-0 flex-1">
+                    <span class="w-10 h-10 shrink-0 rounded-full bg-lavender-tint text-light-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">public</span>
+                    </span>
+                    <div class="flex flex-col min-w-0 flex-1 gap-1">
+                      <div class="flex items-center justify-between gap-gutter-sm">
+                        <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Chrome</span>
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">4h 12m</span>
+                      </div>
+                      <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                        <div class="h-full rounded-full bg-light-primary-container" style="width: 42%;"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <!-- Custom Date Range Calendar Sheet -->
+    <div id="calendar-modal" hidden class="fixed inset-0 z-40 bg-light-on-surface/40 flex items-end justify-center">
+      <div class="w-full max-w-[390px] bg-light-surface-container-lowest rounded-t-xl p-gutter-md bento-shadow flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Custom date range</h3>
+            <p id="calendar-selection-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">December 2026 • Tap start and end day</p>
+          </div>
+          <button id="close-calendar-btn" type="button" aria-label="Close calendar" class="w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div id="calendar-days" class="grid grid-cols-7 gap-1"></div>
+        <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+          <button id="cancel-calendar-btn" type="button" class="flex-1 min-h-[44px] rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Cancel</span>
+          </button>
+          <button id="apply-calendar-btn" type="button" class="flex-1 min-h-[44px] rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Apply Range</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest/95 bento-shadow px-gutter-lg py-gutter-sm">
+      <ul class="grid grid-cols-2 gap-gutter-sm">
+        <li>
+          <a href="UsageDashboardPastel.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-gutter-xs rounded-full bg-lavender-tint text-light-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Overview</span>
+          </a>
+        </li>
+        <li>
+          <a href="../behavioral-insights-pastel/BehavioralInsightsPastel.html" class="flex flex-col items-center justify-center gap-1 py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Insights</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    const datasets = {
+      '1d': {
+        eyebrow: 'Today (Hourly Sessions)',
+        headerLabel: 'Dec 17 • Hourly',
+        total: '4h 12m',
+        avg: '18 sessions',
+        delta: '-8% day',
+        chartLabel: 'Hourly sessions',
+        selectedDefault: '9p • 58m',
+        kpis: { pickups: '58 today', longest: '38m', focus: '3h 10m', night: '22%' },
+        bars: [
+          { label: '6a', total: '14m', pills: 2, color: 'bg-light-primary-container' },
+          { label: '9a', total: '28m', pills: 4, color: 'bg-light-primary-container' },
+          { label: '12p', total: '44m', pills: 6, color: 'bg-light-primary-container' },
+          { label: '3p', total: '36m', pills: 5, color: 'bg-light-primary-container' },
+          { label: '6p', total: '52m', pills: 7, color: 'bg-light-secondary-container' },
+          { label: '9p', total: '58m', pills: 9, color: 'bg-light-secondary-container' },
+          { label: '12a', total: '20m', pills: 3, color: 'bg-light-primary-container' }
+        ]
+      },
+      '2d': {
+        eyebrow: '2-Day Screen Time',
+        headerLabel: 'Dec 16 – Dec 17',
+        total: '8h 36m',
+        avg: '4h 18m/day',
+        delta: '-6% 2d',
+        chartLabel: '2-day rhythm',
+        selectedDefault: 'Dec 16 • 4h 24m',
+        kpis: { pickups: '61 / day', longest: '41m', focus: '2h 55m', night: '19%' },
+        bars: [
+          { label: 'Dec 16', total: '4h 24m', pills: 8, color: 'bg-light-primary-container' },
+          { label: 'Dec 17', total: '4h 12m', pills: 7, color: 'bg-light-primary-container' }
+        ]
+      },
+      '3d': {
+        eyebrow: '3-Day Screen Time',
+        headerLabel: 'Dec 15 – Dec 17',
+        total: '12h 54m',
+        avg: '4h 18m/day',
+        delta: '-9% 3d',
+        chartLabel: '3-day rhythm',
+        selectedDefault: 'Dec 15 • 4h 18m',
+        kpis: { pickups: '63 / day', longest: '44m', focus: '2h 45m', night: '18%' },
+        bars: [
+          { label: 'Dec 15', total: '4h 18m', pills: 7, color: 'bg-light-primary-container' },
+          { label: 'Dec 16', total: '4h 24m', pills: 8, color: 'bg-light-secondary-container' },
+          { label: 'Dec 17', total: '4h 12m', pills: 7, color: 'bg-light-primary-container' }
+        ]
+      },
+      '5d': {
+        eyebrow: '5-Day Screen Time',
+        headerLabel: 'Dec 13 – Dec 17',
+        total: '21h 15m',
+        avg: '4h 15m/day',
+        delta: '-11% 5d',
+        chartLabel: '5-day rhythm',
+        selectedDefault: 'Dec 14 • 4h 46m',
+        kpis: { pickups: '65 / day', longest: '46m', focus: '2h 40m', night: '17%' },
+        bars: [
+          { label: 'D13', total: '3h 55m', pills: 6, color: 'bg-light-primary-container' },
+          { label: 'D14', total: '4h 46m', pills: 9, color: 'bg-light-secondary-container' },
+          { label: 'D15', total: '4h 18m', pills: 7, color: 'bg-light-primary-container' },
+          { label: 'D16', total: '4h 24m', pills: 8, color: 'bg-light-primary-container' },
+          { label: 'D17', total: '4h 12m', pills: 7, color: 'bg-light-primary-container' }
+        ]
+      },
+      '1w': {
+        eyebrow: 'Weekly Screen Time',
+        headerLabel: 'Dec 11 – Dec 17',
+        total: '29h 42m',
+        avg: '4h 15m/day',
+        delta: '-12% wk',
+        chartLabel: 'Daily rhythm',
+        selectedDefault: 'Thu • 5h 08m',
+        kpis: { pickups: '64 / day', longest: '46m', focus: '2h 40m', night: '18%' },
+        bars: [
+          { label: 'Fri', total: '4h 12m', pills: 7, color: 'bg-light-primary-container' },
+          { label: 'Sat', total: '4h 48m', pills: 8, color: 'bg-light-primary-container' },
+          { label: 'Sun', total: '3h 52m', pills: 6, color: 'bg-light-primary-container' },
+          { label: 'Mon', total: '3h 44m', pills: 5, color: 'bg-light-tertiary-container' },
+          { label: 'Tue', total: '4h 06m', pills: 7, color: 'bg-light-primary-container' },
+          { label: 'Wed', total: '3h 52m', pills: 6, color: 'bg-light-primary-container' },
+          { label: 'Thu', total: '5h 08m', pills: 10, color: 'bg-light-secondary-container' }
+        ]
+      }
+    };
+
+    const chartEl = document.getElementById('usage-chart');
+    const selectedBarEl = document.getElementById('chart-selected-bar');
+
+    function renderRange(key, customMeta) {
+      const data = customMeta || datasets[key] || datasets['1w'];
+      document.getElementById('summary-eyebrow').textContent = data.eyebrow;
+      document.getElementById('header-range-label').textContent = data.headerLabel;
+      document.getElementById('total-time-value').textContent = data.total;
+      document.getElementById('avg-time-label').textContent = data.avg;
+      document.getElementById('delta-badge').textContent = data.delta;
+      document.getElementById('chart-mode-label').textContent = data.chartLabel;
+      selectedBarEl.textContent = data.selectedDefault;
+      document.getElementById('kpi-pickups').textContent = data.kpis.pickups;
+      document.getElementById('kpi-longest').textContent = data.kpis.longest;
+      document.getElementById('kpi-focus').textContent = data.kpis.focus;
+      document.getElementById('kpi-night').textContent = data.kpis.night;
+
+      chartEl.className = `grid gap-gutter-sm items-end h-36 pt-gutter-xs ${data.bars.length === 2 ? 'grid-cols-2 px-gutter-xl' : data.bars.length === 3 ? 'grid-cols-3 px-gutter-lg' : data.bars.length === 5 ? 'grid-cols-5 px-gutter-sm' : 'grid-cols-7'}`;
+      chartEl.innerHTML = '';
+
+      data.bars.forEach((bar) => {
+        const col = document.createElement('button');
+        col.type = 'button';
+        col.className = 'flex flex-col items-center justify-end gap-1.5 h-full';
+        col.addEventListener('click', () => {
+          selectedBarEl.textContent = `${bar.label} • ${bar.total}`;
+        });
+
+        const stack = document.createElement('div');
+        stack.className = 'w-full max-w-[26px] flex flex-col-reverse gap-1';
+        for (let i = 0; i < bar.pills; i++) {
+          const pill = document.createElement('div');
+          pill.className = `w-full h-2 rounded-full ${bar.color}`;
+          stack.appendChild(pill);
+        }
+
+        const lbl = document.createElement('span');
+        lbl.className = 'font-mono text-label-sm text-light-on-surface-variant tabular-nums';
+        lbl.textContent = bar.label;
+
+        col.appendChild(stack);
+        col.appendChild(lbl);
+        chartEl.appendChild(col);
+      });
+    }
+
+    const chips = document.querySelectorAll('.range-chip');
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const range = chip.dataset.range;
+        if (range === 'custom') {
+          openCalendar();
+          return;
+        }
+        setActiveChip(chip);
+        renderRange(range);
+      });
+    });
+
+    function setActiveChip(activeChip) {
+      chips.forEach((c) => {
+        const isActive = c === activeChip;
+        c.setAttribute('aria-pressed', String(isActive));
+        c.className = isActive
+          ? 'range-chip shrink-0 inline-flex items-center justify-center gap-gutter-xs min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary bento-shadow font-label text-label-md'
+          : 'range-chip shrink-0 inline-flex items-center justify-center gap-gutter-xs min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest bento-shadow text-light-on-surface-variant font-label text-label-md';
+      });
+    }
+
+    const calendarModal = document.getElementById('calendar-modal');
+    const calendarDays = document.getElementById('calendar-days');
+    let startDay = 11;
+    let endDay = 17;
+
+    function buildCalendar() {
+      calendarDays.innerHTML = '';
+      for (let i = 0; i < 2; i++) calendarDays.appendChild(document.createElement('div'));
+      for (let d = 1; d <= 31; d++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = String(d);
+        const inRange = d >= startDay && d <= endDay;
+        const isEdge = d === startDay || d === endDay;
+        btn.className = `h-9 rounded-full font-mono text-mono-md tabular-nums ${
+          isEdge ? 'bg-light-primary text-light-on-primary' : inRange ? 'bg-lavender-tint text-light-primary' : 'text-light-on-surface hover:bg-light-surface-container-low'
+        }`;
+        btn.addEventListener('click', () => {
+          if (d < startDay || startDay !== endDay) { startDay = d; endDay = d; } else { endDay = d; }
+          document.getElementById('calendar-selection-text').textContent = `Selected: Dec ${startDay} – Dec ${endDay}, 2026`;
+          buildCalendar();
+        });
+        calendarDays.appendChild(btn);
+      }
+    }
+
+    function openCalendar() { buildCalendar(); calendarModal.hidden = false; }
+    function closeCalendar() { calendarModal.hidden = true; }
+
+    document.getElementById('open-calendar-btn').addEventListener('click', openCalendar);
+    document.getElementById('close-calendar-btn').addEventListener('click', closeCalendar);
+    document.getElementById('cancel-calendar-btn').addEventListener('click', closeCalendar);
+    document.getElementById('apply-calendar-btn').addEventListener('click', () => {
+      const customChip = document.querySelector('[data-range="custom"]');
+      setActiveChip(customChip);
+      const count = Math.max(1, endDay - startDay + 1);
+      const customBars = [];
+      for (let d = startDay; d <= Math.min(endDay, startDay + 6); d++) {
+        customBars.push({ label: `D${d}`, total: '4h 10m', pills: 7, color: 'bg-light-primary-container' });
+      }
+      renderRange('custom', {
+        eyebrow: `Custom (${count} Days)`,
+        headerLabel: `Dec ${startDay} – Dec ${endDay}`,
+        total: `${count * 4}h ${(count * 12) % 60}m`,
+        avg: '4h 12m/day',
+        delta: 'Custom',
+        chartLabel: `Dec ${startDay} – Dec ${endDay}`,
+        selectedDefault: `Dec ${startDay} • 4h 10m`,
+        kpis: { pickups: '62 / day', longest: '42m', focus: '2h 50m', night: '17%' },
+        bars: customBars
+      });
+      closeCalendar();
+    });
+
+    renderRange('1w');
+  </script>
+
+
+</body></html>

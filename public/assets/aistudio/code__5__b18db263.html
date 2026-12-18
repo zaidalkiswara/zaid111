@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Usage Detail — Pulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-95': '#EDF0FF',
+        'primary-90': '#D8E2FF',
+        'secondary-95': '#F7EDFF',
+        'secondary-90': '#EADDFF',
+        'tertiary-95': '#C3FFD0',
+        'tertiary-90': '#82FAAB',
+        'amber-95': '#FFEEDB',
+        'coral-95': '#FFECEE',
+        'cyan-95': '#D0F8FF',
+        'light-primary': '#005BBF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1A73E8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#712AE2',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8A4CFC',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#006D3A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00894B',
+        'light-on-tertiary-container': '#000702',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FF',
+        'light-on-background': '#181C20',
+        'light-surface': '#F7F9FF',
+        'light-surface-dim': '#D7DAE0',
+        'light-surface-bright': '#F7F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4FA',
+        'light-surface-container': '#EBEEF4',
+        'light-surface-container-high': '#E5E8EE',
+        'light-surface-container-highest': '#DFE3E8',
+        'light-on-surface': '#181C20',
+        'light-surface-variant': '#DEE2F2',
+        'light-on-surface-variant': '#414754',
+        'light-outline': '#727785',
+        'light-outline-variant': '#C1C6D6',
+        'light-inverse-surface': '#2D3135',
+        'light-inverse-on-surface': '#EEF1F7',
+        'light-inverse-primary': '#ADC7FF',
+        'light-amber': '#805600',
+        'light-on-amber': '#FFFFFF',
+        'light-amber-container': '#FFDDB0',
+        'light-on-amber-container': '#281800',
+        'light-coral': '#BC004B',
+        'light-on-coral': '#FFFFFF',
+        'light-coral-container': '#FFD9DE',
+        'light-on-coral-container': '#400014',
+        'light-cyan': '#006874',
+        'light-on-cyan': '#FFFFFF',
+        'light-cyan-container': '#97F0FF',
+        'light-on-cyan-container': '#001F24',
+        'dark-primary': '#ADC7FF',
+        'dark-on-primary': '#002E68',
+        'dark-primary-container': '#1A73E8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#D2BBFF',
+        'dark-on-secondary': '#3F008E',
+        'dark-secondary-container': '#6001D1',
+        'dark-on-secondary-container': '#C9AEFF',
+        'dark-tertiary': '#64DD91',
+        'dark-on-tertiary': '#00391C',
+        'dark-tertiary-container': '#00894B',
+        'dark-on-tertiary-container': '#000702',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101418',
+        'dark-on-background': '#DFE3E8',
+        'dark-surface': '#101418',
+        'dark-surface-dim': '#101418',
+        'dark-surface-bright': '#353A3E',
+        'dark-surface-container-lowest': '#0A0F13',
+        'dark-surface-container-low': '#181C20',
+        'dark-surface-container': '#1C2024',
+        'dark-surface-container-high': '#262A2F',
+        'dark-surface-container-highest': '#31353A',
+        'dark-on-surface': '#DFE3E8',
+        'dark-surface-variant': '#414754',
+        'dark-on-surface-variant': '#C1C6D6',
+        'dark-outline': '#8B909F',
+        'dark-outline-variant': '#414754',
+        'dark-inverse-surface': '#DFE3E8',
+        'dark-inverse-on-surface': '#2D3135',
+        'dark-inverse-primary': '#005BC0',
+        'dark-amber': '#FFBA45',
+        'dark-on-amber': '#442C00',
+        'dark-amber-container': '#614000',
+        'dark-on-amber-container': '#FFDDB0',
+        'dark-coral': '#FFB2BE',
+        'dark-on-coral': '#660025',
+        'dark-coral-container': '#900038',
+        'dark-on-coral-container': '#FFD9DE',
+        'dark-cyan': '#4FD8EB',
+        'dark-on-cyan': '#00363D',
+        'dark-cyan-container': '#004F58',
+        'dark-on-cyan-container': '#97F0FF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Spline Sans"', 'sans-serif'],
+        'body': ['"Spline Sans"', 'sans-serif'],
+        'label': ['"Spline Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col pb-24 relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Detail Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 px-page-margin pt-gutter-md pb-gutter-sm border-b border-light-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../usage-dashboard/UsageDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to overview" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-md bg-amber-95 text-light-amber flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
+          </span>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">YouTube</h1>
+            <span id="detail-range-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Video • Dec 11 – Dec 17</span>
+          </div>
+        </div>
+      </div>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-light-amber bg-amber-95 px-gutter-sm py-gutter-xs rounded-full shrink-0">20% share</span>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Same Date Range Filter Bar -->
+      <section aria-label="Date range filter">
+        <div class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs" role="group" aria-label="Time window">
+          <button type="button" data-range="1d" aria-pressed="false" class="app-range-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">
+            <span data-design-text-token="label-md">1D</span>
+          </button>
+          <button type="button" data-range="2d" aria-pressed="false" class="app-range-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">
+            <span data-design-text-token="label-md">2D</span>
+          </button>
+          <button type="button" data-range="3d" aria-pressed="false" class="app-range-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">
+            <span data-design-text-token="label-md">3D</span>
+          </button>
+          <button type="button" data-range="5d" aria-pressed="false" class="app-range-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">
+            <span data-design-text-token="label-md">5D</span>
+          </button>
+          <button type="button" data-range="1w" aria-pressed="true" class="app-range-chip shrink-0 inline-flex items-center justify-center min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+            <span data-design-text-token="label-md">1W</span>
+          </button>
+          <button type="button" data-range="custom" aria-pressed="false" class="app-range-chip shrink-0 inline-flex items-center justify-center gap-gutter-xs min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-md">Custom</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- App Usage Summary & Solid Bar Chart -->
+      <section aria-label="YouTube total usage">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-xl p-gutter-md border border-light-outline-variant/60 flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Total YouTube Time</span>
+              <p id="app-total-time" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums">5h 48m</p>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs">
+              <span id="app-pickups" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">9 pickups/day</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Avg 18m 40s / session</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-low rounded-lg p-gutter-md">
+            <div id="app-chart" class="grid grid-cols-7 gap-gutter-sm items-end h-32">
+              <!-- Populated by script -->
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Specific In-App Usage Breakdown -->
+      <section aria-label="Specific YouTube behavior breakdown" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">How you use YouTube</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">4 activity modes</span>
+        </div>
+
+        <div class="bg-light-surface-container-lowest rounded-xl p-gutter-md border border-light-outline-variant/60 flex flex-col gap-gutter-md">
+          <div class="w-full h-3 rounded-full overflow-hidden flex gap-0.5" aria-label="Behavior proportion bar">
+            <div class="h-full bg-light-amber" style="width: 55%;" title="Long-Form Videos 55%"></div>
+            <div class="h-full bg-light-coral" style="width: 24%;" title="YouTube Shorts 24%"></div>
+            <div class="h-full bg-light-primary-container" style="width: 12%;" title="Subscriptions &amp; Home 12%"></div>
+            <div class="h-full bg-light-tertiary-container" style="width: 9%;" title="Background Audio 9%"></div>
+          </div>
+
+          <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="flex flex-col gap-gutter-md">
+            <li class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-9 h-9 rounded-md bg-amber-95 text-light-amber flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_display</span>
+                </span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Long-Form Videos</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">15–40 min essays &amp; tutorials</span>
+                </div>
+              </div>
+              <div class="flex flex-col items-end shrink-0">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">3h 12m</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-amber tabular-nums">55%</span>
+              </div>
+            </li>
+
+            <li class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-9 h-9 rounded-md bg-coral-95 text-light-coral flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+                </span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">YouTube Shorts</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Quick vertical clips between tasks</span>
+                </div>
+              </div>
+              <div class="flex flex-col items-end shrink-0">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">1h 24m</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-coral tabular-nums">24%</span>
+              </div>
+            </li>
+
+            <li class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-9 h-9 rounded-md bg-primary-95 text-light-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">subscriptions</span>
+                </span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Subscriptions &amp; Home</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Scanning feed &amp; Watch Later</span>
+                </div>
+              </div>
+              <div class="flex flex-col items-end shrink-0">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">42m</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums">12%</span>
+              </div>
+            </li>
+
+            <li class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-9 h-9 rounded-md bg-tertiary-95 text-light-tertiary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">headphones</span>
+                </span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Background &amp; Music</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Audio playback while commuting</span>
+                </div>
+              </div>
+              <div class="flex flex-col items-end shrink-0">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">30m</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-tertiary tabular-nums">9%</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- App-Specific Behavioral Callout -->
+      <section aria-label="YouTube habit insight">
+        <a href="../behavioral-insights/BehavioralInsights.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="block bg-amber-95 rounded-xl p-gutter-md border border-light-amber/20 transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-amber">Habit Pattern</span>
+            <span class="material-symbols-outlined text-[18px] text-light-amber" aria-hidden="true">arrow_forward</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+            Your longest unbroken sessions (46m) happen on YouTube at 10:15 PM—mostly intentional long-form watching.
+          </p>
+        </a>
+      </section>
+    </main>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest/95 border-t border-light-outline-variant/60 px-gutter-lg py-gutter-sm">
+      <ul class="grid grid-cols-2 gap-gutter-sm">
+        <li>
+          <a href="../usage-dashboard/UsageDashboard.html" class="flex flex-col items-center justify-center gap-1 py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Overview</span>
+          </a>
+        </li>
+        <li>
+          <a href="../behavioral-insights/BehavioralInsights.html" class="flex flex-col items-center justify-center gap-1 py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Insights</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    const appRanges = {
+      '1d': { subtitle: 'Video • Today Hourly', total: '52m', pickups: '8 pickups today', bars: [{ l: '6a', h: 0 }, { l: '9a', h: 10 }, { l: '12p', h: 18 }, { l: '3p', h: 14 }, { l: '6p', h: 36 }, { l: '9p', h: 68 }, { l: '12a', h: 24 }] },
+      '2d': { subtitle: 'Video • Dec 16 – Dec 17', total: '1h 46m', pickups: '9 pickups/day', bars: [{ l: 'Dec 16', h: 62 }, { l: 'Dec 17', h: 54 }] },
+      '3d': { subtitle: 'Video • Dec 15 – Dec 17', total: '2h 38m', pickups: '9 pickups/day', bars: [{ l: 'Dec 15', h: 50 }, { l: 'Dec 16', h: 62 }, { l: 'Dec 17', h: 54 }] },
+      '5d': { subtitle: 'Video • Dec 13 – Dec 17', total: '4h 18m', pickups: '9 pickups/day', bars: [{ l: 'D13', h: 46 }, { l: 'D14', h: 66 }, { l: 'D15', h: 50 }, { l: 'D16', h: 62 }, { l: 'D17', h: 54 }] },
+      '1w': { subtitle: 'Video • Dec 11 – Dec 17', total: '5h 48m', pickups: '9 pickups/day', bars: [{ l: 'F', h: 48 }, { l: 'S', h: 66 }, { l: 'S', h: 52 }, { l: 'M', h: 38 }, { l: 'T', h: 44 }, { l: 'W', h: 50 }, { l: 'T', h: 74 }] }
+    };
+
+    const appChart = document.getElementById('app-chart');
+    function renderAppRange(key) {
+      const data = appRanges[key] || appRanges['1w'];
+      document.getElementById('detail-range-subtitle').textContent = data.subtitle;
+      document.getElementById('app-total-time').textContent = data.total;
+      document.getElementById('app-pickups').textContent = data.pickups;
+
+      appChart.className = `grid gap-gutter-sm items-end h-32 ${data.bars.length === 2 ? 'grid-cols-2 px-gutter-xl' : data.bars.length === 3 ? 'grid-cols-3 px-gutter-lg' : data.bars.length === 5 ? 'grid-cols-5 px-gutter-sm' : 'grid-cols-7'}`;
+      appChart.innerHTML = '';
+      data.bars.forEach((b) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'flex flex-col items-center justify-end gap-1.5 h-full';
+        const bar = document.createElement('div');
+        bar.className = 'w-full max-w-[24px] rounded-t-sm bg-light-amber';
+        bar.style.height = `${b.h}px`;
+        const lbl = document.createElement('span');
+        lbl.className = 'font-mono text-label-sm text-light-on-surface-variant tabular-nums';
+        lbl.textContent = b.l;
+        wrap.appendChild(bar);
+        wrap.appendChild(lbl);
+        appChart.appendChild(wrap);
+      });
+    }
+
+    const appChips = document.querySelectorAll('.app-range-chip');
+    appChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const r = chip.dataset.range === 'custom' ? '5d' : chip.dataset.range;
+        appChips.forEach((c) => {
+          const active = c === chip;
+          c.setAttribute('aria-pressed', String(active));
+          c.className = active
+            ? 'app-range-chip shrink-0 inline-flex items-center justify-center gap-gutter-xs min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md'
+            : 'app-range-chip shrink-0 inline-flex items-center justify-center gap-gutter-xs min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md';
+        });
+        renderAppRange(r);
+      });
+    });
+
+    renderAppRange('1w');
+  </script>
+
+
+</body></html>

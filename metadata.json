@@ -1,0 +1,8 @@
+{
+  "name": "Remix Pulse",
+  "description": "Native Android phone usage tracker and behavioral insights dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
